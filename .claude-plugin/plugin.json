@@ -16,5 +16,6 @@
     "jest",
     "pytest"
   ],
+  "icon": "./assets/icon.png",
   "types": "./types/index.d.ts"
 }
