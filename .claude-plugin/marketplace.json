@@ -1,0 +1,13 @@
+{
+  "name": "testpulse",
+  "description": "testpulse: live test-run progress above the Claude Code prompt",
+  "owner": {
+    "name": "Shivam Maheshwari"
+  },
+  "plugins": [
+    {
+      "name": "testpulse",
+      "source": "./"
+    }
+  ]
+}

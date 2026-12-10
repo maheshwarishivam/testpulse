@@ -1,0 +1,10 @@
+{
+  "name": "testpulse",
+  "version": "0.1.0",
+  "description": "Shows the progress of running test suites in one row above the prompt: Playwright, Jest, Vitest, pytest, Go, Cargo, Gradle, Maven, RSpec and 21 more runners",
+  "author": {
+    "name": "Shivam Maheshwari"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
