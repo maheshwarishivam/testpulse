@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CLAUDE_CODE_VERSION: 2.1.341
+  # Neither command needs a login or the network; this stops validate's one optional telemetry request.
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+
+jobs:
+  check:
+    name: validate and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Claude Code CLI
+        run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      # --strict fails on warnings, which include type errors in hooks/ and tests/. tsc -p . can't run here:
+      # it needs .claude-plugin/types/, which Claude Code writes only when a logged-in session loads the mod.
+      - name: Validate manifest, hooks and types
+        run: claude plugin validate --strict .
+      - name: Run tests
+        run: claude plugin test .

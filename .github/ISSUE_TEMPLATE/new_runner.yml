@@ -1,0 +1,36 @@
+name: Support a new test runner
+description: Ask for a runner or reporter that testpulse doesn't read yet.
+labels: [enhancement]
+body:
+  - type: input
+    id: runner
+    attributes:
+      label: Runner and version
+      placeholder: "zig test 0.13"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: How you start it, including any wrapper (npm test, make test).
+    validations:
+      required: true
+  - type: textarea
+    id: finished
+    attributes:
+      label: Sample output of a finished run
+      description: Ideally a run with at least one failure and one skipped test, from start to the summary line. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: running
+    attributes:
+      label: Sample output while it runs
+      description: What the runner prints part way through, if it shows progress.
+      render: text
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the runner's reporter docs
