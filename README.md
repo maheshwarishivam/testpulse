@@ -99,6 +99,18 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 
 To try a local copy instead: `claude --plugin-dir <this folder>`.
 
+## Update
+
+Claude Code doesn't update plugins from this marketplace on its own until you turn on auto-update for it. It's off by default for every marketplace except Anthropic's. To turn it on, at the prompt of a Claude Code terminal session run `/plugin`, then open Marketplaces, choose testpulse and turn on auto-update. New versions then install in the background, and Claude Code tells you to run `/reload-plugins` to start using them.
+
+To update by hand, from a shell:
+
+```bash
+claude plugin update testpulse@testpulse
+```
+
+Then run `/reload-plugins` in any open session, or start a new one. [Releases](https://github.com/maheshwarishivam/testpulse/releases) lists what changed in each version.
+
 ## Uninstall
 
 At the prompt of a Claude Code terminal session:
