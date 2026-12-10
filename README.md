@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.svg" alt="testpulse logo: two progress bars over a pass tick and a fail cross" width="96" height="96">
+
 # testpulse
 
 A Claude Code mod that shows test runs in one row just above the prompt, while they run and for 10 minutes after they finish.
@@ -82,6 +84,10 @@ claude plugin install testpulse --marketplace maheshwarishivam/testpulse
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `maheshwarishivam/testpulse`, then Add plugin.
 
 To try a local copy instead: `claude --plugin-dir <this folder>`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
