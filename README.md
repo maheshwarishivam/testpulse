@@ -1,4 +1,6 @@
-<img src=".claude-plugin/icon.svg" alt="testpulse logo: two progress bars over a pass tick and a fail cross" width="96" height="96">
+<p align="center">
+  <img src=".claude-plugin/icon.svg" alt="testpulse logo: two progress bars over a pass tick and a fail cross" width="96" height="96">
+</p>
 
 # testpulse
 
