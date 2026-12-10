@@ -25,6 +25,7 @@ claude --plugin-dir .                        # load this copy in a session to tr
 - Hot reload resets module variables (the `svg` cache) but keeps `$.state`, where the runs list lives. When the `Run` type in `types/index.d.ts` changes, bump the atom's `shape: 'runs-N'` in `register.tsx`, or the new code reads runs the old code wrote.
 - Foreground and background runs end differently. Foreground: the `tool.call` hook parses the whole output once with `ended = true`. Background: the 2 s poll parses a log tail with `complete = false`, so a runner's `end` must return `null` until it sees a closing line. Otherwise a background run shows as finished mid-run. Runners with no closing line (go, cargo, dotnet, XCTest) end through `settle` after the log rests for 20 s. Test both paths with `done(kind, text, { ended: true })` and `done(kind, text)`.
 - Background runs are read from the command's `> file.log|.txt|.out` redirect (`redirectOf`), else the task's output file. Piping through `tee` is not followed. Only the last 64 KiB is read, so rows scroll off. `end` must read the runner's summary line, not count rows, and live counts only ever grow.
+- This file lives at `.claude/CLAUDE.md`, not the repo root. A root `CLAUDE.md` is a validate warning (a plugin doesn't ship it as context), which fails the `--strict` CI run.
 - A runner's `cmd` must match in command position (`at(...)`), so `grep pytest` or `cat jest.config.js` doesn't start a row. Add a `null` case to `tests/commands.test.ts` for any near miss.
 
 ## Ask first
