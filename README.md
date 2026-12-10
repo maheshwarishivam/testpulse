@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".claude-plugin/icon.svg" alt="testpulse logo: two progress bars over a pass tick and a fail cross" width="96" height="96">
+</p>
+
 # testpulse
 
 A Claude Code mod that shows test runs in one row just above the prompt, while they run and for 10 minutes after they finish.
@@ -5,6 +9,18 @@ A Claude Code mod that shows test runs in one row just above the prompt, while t
 ```
 ▤ ▶ e2e █████░░░░░░░ 300/760 ✕2 4m 12s │ jest ✓26/26 5s │ pytest ✕1 ⊘2 ✓40/43 2s ⌫
 ```
+
+## Screenshots
+
+Terminal: a Playwright run in the background alongside Jest, pytest, go test, cargo test and RSpec; then ⌫ clears the row and Gradle, `dotnet test`, PHPUnit, `mix test`, `swift test` and `flutter test` run.
+
+![The testpulse row in a dark terminal: progress bars fill for Playwright and PHPUnit, then each run settles into green, yellow or red pass counts](assets/demo-terminal.gif)
+
+Desktop app, same runs:
+
+![The same testpulse row in the light desktop app, with the SVG icon at its start](assets/demo-desktop.gif)
+
+These are drawn from the mod's own output, not screen recordings. A test drives the real hooks (the Bash tool call, the 2 s log poll, the parser and the row's render) through Claude Code's plugin test kit on each surface, and each frame's row is painted as an image.
 
 ## What it tracks
 
@@ -82,6 +98,27 @@ claude plugin install testpulse --marketplace maheshwarishivam/testpulse
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `maheshwarishivam/testpulse`, then Add plugin.
 
 To try a local copy instead: `claude --plugin-dir <this folder>`.
+
+## Uninstall
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin uninstall testpulse
+```
+
+From a shell, also removing the marketplace if you no longer want it:
+
+```bash
+claude plugin uninstall testpulse
+claude plugin marketplace remove testpulse
+```
+
+In the desktop app, open the same Plugins list you installed it from and remove testpulse there. The mod keeps no files of its own; its rows last only for the session.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

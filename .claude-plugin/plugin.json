@@ -5,6 +5,16 @@
   "author": {
     "name": "Shivam Maheshwari"
   },
+  "homepage": "https://github.com/maheshwarishivam/testpulse",
+  "repository": "https://github.com/maheshwarishivam/testpulse",
   "license": "MIT",
+  "keywords": [
+    "testing",
+    "test-runner",
+    "progress",
+    "playwright",
+    "jest",
+    "pytest"
+  ],
   "types": "./types/index.d.ts"
 }

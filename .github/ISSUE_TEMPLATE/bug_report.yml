@@ -1,0 +1,54 @@
+name: Bug report
+description: The row shows wrong counts, never finishes, or doesn't appear.
+labels: [bug]
+body:
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code version
+      description: Output of `claude --version`.
+      placeholder: 2.1.341
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Terminal
+        - Desktop app
+        - VS Code
+        - Mobile app
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Runner and command
+      description: The command Claude ran, as it appears in the transcript, and whether it ran in the foreground or the background.
+      placeholder: "npx playwright test --reporter=line > e2e.log 2>&1 (background)"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log snippet
+      description: The last lines of the runner's output, including its summary line if it printed one. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      placeholder: "jest ✕1 ✓25/26"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What the row showed instead. A screenshot helps.
+    validations:
+      required: true

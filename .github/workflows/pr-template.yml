@@ -1,0 +1,32 @@
+name: PR template
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+permissions: {}
+
+jobs:
+  check:
+    name: PR description follows template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const required = ['Summary', 'Type of change', 'Linked issue', 'How it was tested', 'Checklist']
+            // Template guidance lives in HTML comments, so an untouched section reads as empty.
+            const body = (context.payload.pull_request.body ?? '').replace(/<!--[\s\S]*?-->/g, '')
+            const sections = {}
+            let current = null
+            for (const line of body.split(/\r?\n/)) {
+              const heading = line.match(/^##\s+(.+?)\s*$/)
+              if (heading) sections[(current = heading[1].toLowerCase())] = ''
+              else if (current) sections[current] += `${line}\n`
+            }
+            const problems = required.filter(s => !(s.toLowerCase() in sections)).map(s => `missing "## ${s}"`)
+            if ('how it was tested' in sections && !sections['how it was tested'].trim()) {
+              problems.push('"## How it was tested" is empty: name the runner and command, and paste the sample output')
+            }
+            if (problems.length) core.setFailed(`PR description: ${problems.join('; ')}. See .github/pull_request_template.md.`)
+            else core.info('PR description has every required section.')
